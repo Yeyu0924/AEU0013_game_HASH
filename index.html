@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070B0E">
+  <meta name="description" content="賽博駭客網路：純原生 HTML、CSS、JavaScript 放置增量遊戲">
+  <title>賽博駭客網路</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#main" data-tab="main" aria-label="賽博駭客網路首頁">
+        <span class="brand-mark">CN</span>
+        <span><strong>賽博駭客網路</strong><small>CYBERNET IDLE <i>SYS.ONLINE</i></small></span>
+      </a>
+      <div class="resource-strip">
+        <div class="resource"><span class="resource-label"><b class="dot green"></b>算力 HASH</span><strong id="hud-hash" class="num">0</strong><small id="hud-hps">+0 Hash/s</small></div>
+        <div class="resource resource-zd"><span class="resource-label"><b class="dot purple"></b>零日漏洞 0-DAY</span><strong id="hud-zero" class="num">0</strong><small>未消耗永久加成 <span id="hud-passive">+0%</span></small></div>
+      </div>
+      <div class="top-actions">
+        <button id="mute-button" class="icon-button" type="button" title="切換靜音" aria-label="切換靜音">♫</button>
+        <label class="volume-control" title="主音量"><span>VOL</span><input id="volume-slider" type="range" min="0" max="100" value="35" aria-label="主音量"><b id="volume-value">35%</b></label>
+        <span class="online-pill"><span class="dot green"></span>ONLINE</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar panel">
+        <div class="side-heading">終端機選單 <span>MENU</span></div>
+        <nav class="main-nav" aria-label="遊戲分頁">
+          <button class="nav-button active" type="button" data-tab="main"><span class="nav-icon">⌘</span>核心終端機</button>
+          <button class="nav-button" type="button" data-tab="upgrades"><span class="nav-icon">↗</span>研究升級 <span id="upgrade-badge" class="nav-badge hidden">0</span></button>
+          <button class="nav-button" type="button" data-tab="prestige"><span class="nav-icon">⟳</span>系統格式化 <span id="prestige-badge" class="nav-badge purple hidden">!</span></button>
+          <button class="nav-button" type="button" data-tab="achievements"><span class="nav-icon">◇</span>里程碑</button>
+          <button class="nav-button" type="button" data-tab="stats"><span class="nav-icon">▤</span>統計資料</button>
+          <button class="nav-button" type="button" data-tab="settings"><span class="nav-icon">⚙</span>系統設定</button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <section class="side-card">
+          <div class="side-card-title"><span class="dot cyan"></span>本輪狀態</div>
+          <div class="side-stat"><span>自動產能</span><b id="side-hps" class="num">0/s</b></div>
+          <div class="side-stat"><span>累積算力</span><b id="side-run-hash" class="num">0</b></div>
+          <div class="side-stat"><span>已部署節點</span><b id="side-generators" class="num">0</b></div>
+          <div class="side-progress"><div id="prestige-progress" class="progress-fill"></div></div>
+          <small id="side-progress-label">格式化門檻 1M Hash</small>
+        </section>
+        <div class="sidebar-footer"><span class="dot green"></span>LOCAL SESSION <span id="save-indicator">SAVED</span></div>
+      </aside>
+
+      <main class="main-column">
+        <section id="main-panel" class="panel main-panel" aria-live="polite"></section>
+        <section class="terminal panel" aria-label="系統日誌">
+          <header class="terminal-header"><div><span class="terminal-icon">›_</span><strong>系統日誌流</strong><small>TERMINAL LOG</small></div><span class="live-label"><span class="dot green"></span>LIVE</span></header>
+          <div id="terminal-log" class="terminal-lines" role="log" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <aside class="right-column">
+        <section id="quick-panel" class="panel quick-panel"></section>
+        <section class="panel hint-panel"><span class="hint-icon">⌨</span><div><b>快速駭入</b><small>按 <kbd>SPACE</kbd> 執行核心駭入</small></div></section>
+        <section class="panel system-panel"><div class="side-heading">系統狀態 <span>V1.0</span></div><div class="system-status"><span>存檔</span><b><i class="dot green"></i> LOCAL</b></div><div class="system-status"><span>音訊引擎</span><b id="audio-status">STANDBY</b></div><div class="system-status"><span>運算核心</span><b class="terminal-text">100ms TICK</b></div></section>
+      </aside>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="assertive"></div>
+  <div id="modal-root"></div>
+  <div id="floating-layer" class="floating-layer" aria-hidden="true"></div>
+</body>
+</html>
